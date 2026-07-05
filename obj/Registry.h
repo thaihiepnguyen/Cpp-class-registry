@@ -4,15 +4,13 @@
 #include <unordered_map>
 #include <type_traits>
 #include <string>
+#include <iostream>
 
 #include "Type.h"
 
 class Registry {
 public:
-    static Registry &instance() {
-        static Registry r;
-        return r;
-    }
+    static Registry &instance();
 
     template <typename T>
     void add(const std::string &name)
@@ -20,6 +18,7 @@ public:
         auto it = _registry.find(name);
         if (it != _registry.end())
         {
+            std::cerr << " ! [Registry] add: Type already registered: " << name << std::endl;
             return;
         }
 

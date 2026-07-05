@@ -4,8 +4,9 @@
 #include "Registry.h"
 
 template<typename T>
-struct Register {
-  explicit Register(const std::string &name) {
+struct Register 
+{
+  Register(const std::string &name) {
     Registry::instance().add<T>(name);
   }
 };
