@@ -1,16 +1,12 @@
 #include "CObject.h"
 #include "Type.h"
 
-Object::Object()
-{
-}
-
-std::string Object::className() const
+std::string CObject::className() const
 {
     return _type->name();
 }
 
-bool Object::isEqual(Object *other) const
+bool CObject::isEqual(CObject *other) const
 {
     return other == this;
 }

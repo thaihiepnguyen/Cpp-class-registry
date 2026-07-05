@@ -3,45 +3,36 @@
 
 #include <typeinfo>
 #include <string>
+#include <type_traits>
 #include "Type.h"
 
-class Object
-{
-public:
-    std::string className() const;
-    virtual Object *copy() = 0;
-    bool isEqual(Object *other) const;
-
-    Object();
-    virtual ~Object() = default;
-
-private:
-    type_t _type;
-    friend class Type;
-};
-
-template <typename T>
-class CObject : public Object
+class CObject
 {
 public:
     CObject() = default;
 
-    virtual Object *copy() override
-    {
-        return new T(dynamic_cast<const T &>(*this));
-    }
+    std::string className() const;
+    bool isEqual(CObject *other) const;
 
-    template <typename U>
+    virtual void copy(CObject *other) = 0;
+
+    template <typename T>
     bool isOf() const
     {
-        return dynamic_cast<const U *>(this) != nullptr;
+        return dynamic_cast<const T *>(this) != nullptr;
     }
 
-    template <typename U>
+    template <typename T>
     bool is() const
     {
-        return typeid(*this) == typeid(U);
+        return typeid(T) == typeid(*this);
     }
+
+    virtual ~CObject() = default;
+
+private:
+    type_t _type;
+    friend class Type;
 };
 
 #endif

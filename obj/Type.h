@@ -1,18 +1,18 @@
-#include <string>
-
 #ifndef TYPE_H
 #define TYPE_H
 
+#include <string>
+
 class Type;
-class Object;
+class CObject;
 
 typedef Type *type_t;
-typedef Object *(*CreateFunction)();
+typedef CObject *(*CreateFunction)();
 
 class Type
 {
 public:
-    Object *alloc();
+    CObject *alloc();
     std::string name();
 
     Type();

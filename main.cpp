@@ -18,11 +18,17 @@ int main()
         return 1;
     }
 
-    player->setName("John Doe");
+    if (!player->isOf<Creature>()) {
+        std::cerr << " ! [Main] Object is not of type Creature" << std::endl;
+        return 1;
+    }
 
-    Player *player2 = (Player *) player->copy();
+    player->setName("John Doe");
+    Player *player2 = new Player();
+    player2->copy(player);
 
     std::cout << "Player 1: " << player->name() << std::endl;
+
     std::cout << "Player 2: " << player2->name() << std::endl;
 
     return 0;

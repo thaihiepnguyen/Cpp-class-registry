@@ -6,14 +6,14 @@ std::string Type::name()
     return _name;
 }
 
-Object *Type::alloc()
+CObject *Type::alloc()
 {
     if (!_creator)
     {
         return nullptr;
     }
 
-    Object *obj = _creator();
+    CObject *obj = _creator();
     obj->_type = this;
 
     return obj;

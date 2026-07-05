@@ -25,7 +25,7 @@ public:
 
         _registry[name] = new Type(
             name,
-            []() -> Object * { return new T(); });
+            []() -> CObject * { return new T(); });
     }
 
     type_t get(const std::string &name) const;

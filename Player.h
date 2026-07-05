@@ -1,10 +1,12 @@
-#include "obj/CObject.h"
+#include "Creature.h"
 #include <string>
 
-class Player : public CObject<Player>
+class Player : public Creature
 {
 public:
     Player() = default;
+
+    void copy(CObject *other) override;
 
     Player(const std::string &name);
     const std::string &name() const;
