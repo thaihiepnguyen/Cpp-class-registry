@@ -4,7 +4,8 @@
 
 void Player::copy(CObject *other)
 {
-    if (!other->is<Player>()) {
+    if (!other->is<Player>())
+    {
         std::cerr << " ! [Player] copy: Cannot copy from a non-Player object" << std::endl;
         return;
     }

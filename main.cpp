@@ -3,22 +3,24 @@
 #include <iostream>
 #include "Player.h"
 
-
 int main()
 {
     type_t type = findTypeByClassName("Player");
-    if (!type) {
+    if (!type)
+    {
         std::cerr << " ! [Main] Type not found: Player" << std::endl;
         return 1;
     }
 
-    Player *player = (Player *) type->alloc();
-    if (!player) {
+    Player *player = (Player *)type->alloc();
+    if (!player)
+    {
         std::cerr << " ! [Main] Failed to allocate Player object" << std::endl;
         return 1;
     }
 
-    if (!player->isOf<Creature>()) {
+    if (!player->isOf<Creature>())
+    {
         std::cerr << " ! [Main] Object is not of type Creature" << std::endl;
         return 1;
     }
